@@ -66,7 +66,9 @@ if(process.argv.includes('--i18n')) {
       ['en','Settings','Select weather entity','Open expanded view'],
       ['nb','Innstillinger','Velg vær-entitet','Trykk for stor visning'],
       ['de','Einstellungen','Wetterentität auswählen','Große Ansicht öffnen'],
-      ['fr','Settings','Select weather entity','Open expanded view'],
+      ['fr-CA','Paramètres','Choisir une entité météo','Agrandir la vue'],
+      ['es-MX','Ajustes','Seleccionar entidad meteorológica','Ampliar vista'],
+      ['nl-BE','Instellingen','Weerentiteit selecteren','Weergave vergroten'],
       ['ar','Settings','Select weather entity','Open expanded view'],
     ];
     for(const [language,tab,select,open] of cases) {

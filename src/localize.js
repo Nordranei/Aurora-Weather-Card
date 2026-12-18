@@ -2,7 +2,11 @@ import en from './locales/en.json' with { type: 'json' };
 import nb from './locales/nb.json' with { type: 'json' };
 import de from './locales/de.json' with { type: 'json' };
 
-export const translations = { en, nb, de };
+import fr from './locales/fr.json' with { type: 'json' };
+import es from './locales/es.json' with { type: 'json' };
+import nl from './locales/nl.json' with { type: 'json' };
+
+export const translations = { en, nb, de, fr, es, nl };
 
 export function translate(hass, key, values = {}) {
   const locale = auroraLocale(hass).toLowerCase();
@@ -51,13 +55,20 @@ function haTranslation(hass, key) {
   return typeof value === 'string' && value.trim() && value !== key ? value : undefined;
 }
 
+const weatherFallbacks = {
+  fr: { temperature: 'Température', precipitation: 'Précipitations', wind: 'Vent', gust: 'Rafales', humidity: 'Humidité', pressure: 'Pression' },
+  es: { temperature: 'Temperatura', precipitation: 'Precipitación', wind: 'Viento', gust: 'Rachas', humidity: 'Humedad', pressure: 'Presión' },
+  nl: { temperature: 'Temperatuur', precipitation: 'Neerslag', wind: 'Wind', gust: 'Windstoten', humidity: 'Luchtvochtigheid', pressure: 'Luchtdruk' },
+};
+
 export function weatherLabel(hass, key) {
   const entry = WEATHER_LABELS[key];
   if (!entry) return key;
   const [attribute, english, norwegian] = entry;
   const translated = haTranslation(hass, 'ui.card.weather.attributes.' + attribute);
   if (translated) return translated;
-  return /^(nb|no)(-|$)/i.test(auroraLocale(hass)) ? norwegian : english;
+  const base = auroraLocale(hass).split('-')[0];
+  return weatherFallbacks[base]?.[key] ?? (['nb', 'no'].includes(base) ? norwegian : english);
 }
 
 export function cardinalDirection(hass, bearing) {
@@ -66,7 +77,10 @@ export function cardinalDirection(hass, bearing) {
   const direction = ['n', 'ne', 'e', 'se', 's', 'sw', 'w', 'nw'][index];
   const translated = haTranslation(hass, 'ui.card.weather.cardinal_direction.' + direction);
   if (translated) return translated;
-  return /^(nb|no)(-|$)/i.test(auroraLocale(hass))
+  const base = auroraLocale(hass).split('-')[0];
+  if (base === 'fr' || base === 'es') return ['N','NE','E','SE','S','SO','O','NO'][index];
+  if (base === 'nl') return ['N','NO','O','ZO','Z','ZW','W','NW'][index];
+  return ['nb','no'].includes(base)
     ? ['N', 'NØ', 'Ø', 'SØ', 'S', 'SV', 'V', 'NV'][index]
     : direction.toUpperCase();
 }

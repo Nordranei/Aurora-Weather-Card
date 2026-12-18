@@ -116,11 +116,11 @@ The GRAPH options apply to compact and expanded views. Existing configurations k
 
 CONFIG can search for a place name through Open-Meteo geocoding and save the selected coordinates and time zone. ADVANCED provides manual fallback fields. In entity mode, changing the display location does not relocate that entity's forecast. In direct mode, the selected coordinates determine the forecast.
 
-### Upgrading to v1.4.1
+### Upgrading to v1.4.2
 
 Update through HACS and reload your browser. Existing dashboards keep `type: custom:aurora-weather-card`.
 
-For manual installations, replace the resource file and append `?v=1.4.1` to its URL. Development-build users should change `custom:aurora-weather-card-dev` to `custom:aurora-weather-card` when switching to the stable resource.
+For manual installations, replace the resource file and append `?v=1.4.2` to its URL. Development-build users should change `custom:aurora-weather-card-dev` to `custom:aurora-weather-card` when switching to the stable resource.
 
 ## Visual editor
 
@@ -134,13 +134,17 @@ Aurora Weather Card includes a visual configuration editor for Home Assistant.
 
 ![Aurora Weather Card v1.4.1 appearance editor](screenshots/aurora-v1.4.1-editor-appearance.png)
 
-## What's new in v1.4.1
+## What's new in v1.4.2
+
+French, Spanish and Dutch are now available in the card and editor. Regional variants follow your Home Assistant language automatically.
+
+## Features introduced in v1.4.1
 
 - Automatic, light and dark color modes for compact and expanded views.
 - Optional direct Open-Meteo forecasts; the Home Assistant entity remains the default.
 - Hidden/missing gusts no longer leave a legend entry; axes and plot allocation follow graph choices.
 - Forecast receipt time in both views and clearer location-search guidance.
-- Card/editor translations for English, Norwegian Bokmål and German. Other languages use English for Aurora-specific text; weather labels use Home Assistant translations where available.
+- Card and editor translations for English, Norwegian Bokmål, and German. Other languages use English for Aurora-specific text. Weather labels use Home Assistant translations where available.
 - The existing Aurora night atmosphere is retained.
 
 ### Direct forecasts

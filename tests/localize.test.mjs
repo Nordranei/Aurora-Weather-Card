@@ -5,6 +5,20 @@ import { sourceForVm } from './source-harness.cjs';
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 
+test('regional translations for direct forecasts without HA fragments', () => {
+  for (const [language, rain, southWest, light] of [
+    ['fr-CA','Précipitations','SO','Clair'],
+    ['es-MX','Precipitación','SO','Claro'],
+    ['nl-BE','Neerslag','ZW','Licht'],
+  ]) {
+    const hass = { language };
+    assert.equal(weatherLabel(hass, 'precipitation'), rain);
+    assert.equal(cardinalDirection(hass, 225), southWest);
+    assert.equal(translate(hass, 'mode_light'), light);
+    assert.match(translate(hass, 'direct_help'), /Open-Meteo.*30/);
+  }
+});
+
 test('Aurora messages: exact/base locale, aliases, missing language and key fallback', () => {
   assert.equal(translate({language:'de-CH'},'searching'),'Suche läuft …');
   assert.equal(translate({language:'no-NO'},'searching'),'Søker …');
@@ -76,7 +90,7 @@ test('rendered card and editor update when HA language changes; dates follow loc
     customElements:{get:n=>classes[n],define:(n,c)=>classes[n]=c},console,Intl,Date};
   vm.runInNewContext(sourceForVm(),context);
   const card=new classes['aurora-weather-card']();
-  const editor=new classes['aurora-weather-card-editor-v1-4-1']();
+  const editor=new classes['aurora-weather-card-editor-v1-4-2']();
   card.setConfig({entity:'weather.test',time_zone:'Europe/Oslo'});
   const date=new Date('2026-11-01T12:00:00Z');
   for(const [language,label] of [['de','Temperatur DE'],['fr','Température FR'],['ar','درجة الحرارة']]) {

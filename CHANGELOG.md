@@ -4,6 +4,11 @@ All notable changes to this project will be documented in this file.
 
 This project follows Semantic Versioning.
 
+## [1.4.2] - 2026-12-18
+
+- Add French, Spanish and Dutch translations for both forecast views and the visual editor, including regional language variants.
+- Use localized weather labels and compass directions when Home Assistant translations are missing for these languages.
+
 ## [1.4.1] - 2026-11-03
 
 ### Added

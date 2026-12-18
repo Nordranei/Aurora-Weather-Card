@@ -1,4 +1,4 @@
-// Aurora Weather Card v1.4.1 — baseline: v1.3-dev-step9b
+// Aurora Weather Card v1.4.2 — baseline: v1.3-dev-step9b
 import { LitElement, css, html, nothing, svg } from 'lit';
 import { auroraLocale, weatherLabel, cardinalDirection, translate, textDirection } from './localize.js';
 
@@ -779,7 +779,7 @@ class AuroraWeatherCardEditor extends LitElement {
           </span>
           <div>
             <div class="editor-title">${this._t('editor_title')}</div>
-            <div class="editor-version">v1.4.1</div>
+            <div class="editor-version">v1.4.2</div>
           </div>
         </div>
 
@@ -1255,7 +1255,7 @@ class AuroraWeatherCard extends LitElement {
   }
 
   static async getConfigElement() {
-    return document.createElement('aurora-weather-card-editor-v1-4-1');
+    return document.createElement('aurora-weather-card-editor-v1-4-2');
   }
 
   static properties = {
@@ -1979,7 +1979,7 @@ class AuroraWeatherCard extends LitElement {
           ${this.config?.show_wind_gust !== false && this._hasGustData() ? html`<span class="legend-item"><span class="legend-dot gust"></span><span>${weatherLabel(this.hass, 'gust')}</span></span>` : nothing}
           ${this._renderForecastUpdated()}
           ${this.config.weather_source==='open_meteo' ? html`<a class="provider-credit" href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer" @click=${event=>event.stopPropagation()}>Weather data by Open-Meteo (CC BY 4.0)</a>` : nothing}
-          <span class="version">v1.4.1</span>
+          <span class="version">v1.4.2</span>
         </footer>
       </ha-card>
 
@@ -2326,19 +2326,19 @@ class AuroraWeatherCard extends LitElement {
 }
 
 
-if (!customElements.get('aurora-weather-card-editor-v1-4-1')) {
-  customElements.define('aurora-weather-card-editor-v1-4-1', AuroraWeatherCardEditor);
+if (!customElements.get('aurora-weather-card-editor-v1-4-2')) {
+  customElements.define('aurora-weather-card-editor-v1-4-2', AuroraWeatherCardEditor);
 }
 
 if (!customElements.get('aurora-weather-card')) {
   customElements.define('aurora-weather-card', AuroraWeatherCard);
 }
 
-// Register Aurora Weather Card v1.4.1 in the Home Assistant card picker.
+// Register Aurora Weather Card v1.4.2 in the Home Assistant card picker.
 window.customCards = window.customCards || [];
 const auroraPickerEntry = {
   type: 'aurora-weather-card',
-  name: 'Aurora Weather Card v1.4.1',
+  name: 'Aurora Weather Card v1.4.2',
   preview: false,
   description: '24/48-hour weather forecast with temperature, precipitation, wind, gusts and Aurora backgrounds',
   getEntitySuggestion: (_hass, entityId) => {
@@ -2357,4 +2357,4 @@ const existingAuroraIndex = window.customCards.findIndex((card) => card.type ===
 if (existingAuroraIndex >= 0) window.customCards.splice(existingAuroraIndex, 1, auroraPickerEntry);
 else window.customCards.push(auroraPickerEntry);
 
-console.info('%c AURORA WEATHER CARD v1.4.1 %c stable ', 'color:#fff;background:#1577d3;font-weight:700', 'color:#1577d3;background:#fff');
+console.info('%c AURORA WEATHER CARD v1.4.2 %c stable ', 'color:#fff;background:#1577d3;font-weight:700', 'color:#1577d3;background:#fff');

@@ -34,7 +34,7 @@ for(const hours of [24,48]) for(let mask=0;mask<64;mask++) {
 }
 card.setConfig({entity:'weather.test'});
 selectors.forEach(cls=>assert(card.renderGraph().includes('class="'+cls+'"')));
-const Editor=classes['aurora-weather-card-editor-v1-4-1'];
+const Editor=classes['aurora-weather-card-editor-v1-4-2'];
 const editor=new Editor(); editor.setConfig({hours:24,entity:'weather.test'});
 let event; context.CustomEvent=class {constructor(type,options){this.type=type;Object.assign(this,options)}};
 editor.dispatchEvent=e=>{event=e};

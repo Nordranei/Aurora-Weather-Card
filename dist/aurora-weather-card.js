@@ -793,8 +793,221 @@ var de_default = {
   direct_fetch_failed: "Open-Meteo konnte nicht aktualisiert werden. Neuer Versuch in 5 Minuten; eine angezeigte Prognose stammt von der letzten erfolgreichen Aktualisierung."
 };
 
+// src/locales/fr.json
+var fr_default = {
+  tab_config: "Param\xE8tres",
+  tab_appearance: "Apparence",
+  tab_graph: "Graphique",
+  tab_advanced: "Avanc\xE9",
+  weather_source: "Source m\xE9t\xE9o",
+  select_entity: "Choisir une entit\xE9 m\xE9t\xE9o",
+  source_help: "Utilisez l\u2019entit\xE9 de votre int\xE9gration m\xE9t\xE9o. Nous recommandons MET Norway.",
+  location: "Lieu",
+  location_name: "Nom du lieu",
+  search_location: "Rechercher un lieu",
+  location_help: "Obligatoire. Recherchez un lieu pour d\xE9finir son nom, l\u2019heure locale et les heures de lever et de coucher du soleil. La recherche ne change ni la source m\xE9t\xE9o ni les pr\xE9visions. Pour obtenir les pr\xE9visions d\u2019un autre lieu, choisissez l\u2019entit\xE9 correspondante dans Source m\xE9t\xE9o.",
+  searching: "Recherche\u2026",
+  choose_location: "Choisissez le bon lieu",
+  unknown_timezone: "fuseau horaire inconnu",
+  no_results: "Aucun r\xE9sultat. V\xE9rifiez le nom du lieu et r\xE9essayez.",
+  automatic_location: "Lieu d\xE9tect\xE9 automatiquement",
+  dynamic_description: "Animation jour et nuit",
+  static_description: "Apparence Aurora fixe",
+  theme: "Th\xE8me",
+  atmosphere: "Ambiance",
+  atmosphere_help: "Aurora Dynamic tient compte de la m\xE9t\xE9o, de la saison, de l\u2019heure locale et des heures de lever et de coucher du soleil.",
+  hours: "Heures",
+  hour_count: "Nombre d\u2019heures",
+  show_graph: "Afficher dans le graphique",
+  wind_direction: "Direction du vent",
+  weather_icons: "Ic\xF4nes m\xE9t\xE9o",
+  graph_help: "Affichez ou masquez les s\xE9ries, la direction du vent et les ic\xF4nes m\xE9t\xE9o. La l\xE9gende suit les s\xE9ries visibles.",
+  location_required: "Saisissez un nom de lieu avant de lancer la recherche.",
+  local_time_sun: "Heure locale et soleil",
+  advanced_help: "Aurora utilise le lieu choisi dans Param\xE8tres pour l\u2019heure locale, le lever et le coucher du soleil et le cycle jour/nuit. Utilisez les champs ci-dessous pour remplacer le lieu d\xE9tect\xE9.",
+  active_location: "Lieu actif",
+  selected_location: "Lieu s\xE9lectionn\xE9",
+  no_location: "Aucun lieu enregistr\xE9",
+  go_settings: "Ouvrez les param\xE8tres et recherchez un lieu.",
+  manual_location: "D\xE9finir le lieu manuellement",
+  latitude: "Latitude",
+  longitude: "Longitude",
+  timezone: "Fuseau horaire",
+  manual_help: "En g\xE9n\xE9ral, ces champs ne n\xE9cessitent aucune modification. Utilisez-les uniquement si le lieu d\xE9tect\xE9 est incorrect ou indisponible.",
+  editor_title: "Param\xE8tres d\u2019Aurora Weather Card",
+  invalid_entity: "L\u2019entit\xE9 doit \xEAtre de type weather.*",
+  too_few_points: "Pas assez de donn\xE9es de temp\xE9rature pour tracer le graphique.",
+  now: "Maintenant",
+  rain_today: "Pr\xE9cipitations du jour",
+  sun: "Soleil",
+  choose_source: "Choisir la source m\xE9t\xE9o",
+  select_entity_help: "Choisissez une entit\xE9 weather.* dans l\u2019\xE9diteur de carte.",
+  loading: "Chargement des pr\xE9visions horaires\u2026",
+  error: "Erreur\xA0:",
+  open_expanded: "Agrandir la vue",
+  expanded_forecast: "Pr\xE9visions m\xE9t\xE9o d\xE9taill\xE9es",
+  close_expanded: "Fermer la vue agrandie",
+  graph_accessible: "Ic\xF4nes m\xE9t\xE9o, temp\xE9rature, pr\xE9cipitations, vent et rafales",
+  hours_available: "Pr\xE9visions sur {count} h",
+  color_mode: "Mode de couleur",
+  mode_auto: "Automatique",
+  mode_light: "Clair",
+  mode_dark: "Sombre",
+  color_mode_help: "Le mode automatique suit le th\xE8me de Home Assistant dans les vues normale et agrandie.",
+  forecast_received: "Pr\xE9visions re\xE7ues \xE0 {time}",
+  source_type: "Type de source m\xE9t\xE9o",
+  source_entity: "Entit\xE9 Home Assistant",
+  source_direct: "En direct \u2014 Open-Meteo",
+  direct_help: "Les pr\xE9visions sont obtenues directement pour le lieu choisi. Ce navigateur envoie ses coordonn\xE9es \xE0 Open-Meteo. Service gratuit pour un usage non commercial, sans cl\xE9 API. Mise \xE0 jour toutes les 30 minutes.",
+  direct_location_help: "Recherchez et s\xE9lectionnez un lieu. En mode direct, ce lieu d\xE9termine les pr\xE9visions.",
+  direct_location_required: "Choisissez un lieu ou saisissez une latitude et une longitude valides dans l\u2019onglet Avanc\xE9.",
+  direct_fetch_failed: "Impossible d\u2019actualiser les donn\xE9es Open-Meteo. Nouvel essai dans 5 minutes. Les pr\xE9visions affich\xE9es datent de la derni\xE8re mise \xE0 jour r\xE9ussie."
+};
+
+// src/locales/es.json
+var es_default = {
+  tab_config: "Ajustes",
+  tab_appearance: "Apariencia",
+  tab_graph: "Gr\xE1fico",
+  tab_advanced: "Avanzado",
+  weather_source: "Fuente meteorol\xF3gica",
+  select_entity: "Seleccionar entidad meteorol\xF3gica",
+  source_help: "Usa la entidad de tu integraci\xF3n meteorol\xF3gica. Recomendamos MET Norway.",
+  location: "Ubicaci\xF3n",
+  location_name: "Nombre del lugar",
+  search_location: "Buscar un lugar",
+  location_help: "Obligatorio. Busca un lugar para definir su nombre, la hora local y las horas de salida y puesta del sol. La b\xFAsqueda no cambia la fuente ni la previsi\xF3n. Para cambiar el lugar de la previsi\xF3n, selecciona la entidad correspondiente en Fuente meteorol\xF3gica.",
+  searching: "Buscando\u2026",
+  choose_location: "Elige el lugar correcto",
+  unknown_timezone: "zona horaria desconocida",
+  no_results: "Sin resultados. Comprueba el nombre del lugar y vuelve a buscar.",
+  automatic_location: "Ubicaci\xF3n autom\xE1tica",
+  dynamic_description: "Animaci\xF3n de d\xEDa y noche",
+  static_description: "Aspecto fijo de Aurora",
+  theme: "Tema",
+  atmosphere: "Ambiente",
+  atmosphere_help: "Aurora Dynamic tiene en cuenta el tiempo, la estaci\xF3n, la hora local y las horas de salida y puesta del sol.",
+  hours: "Horas",
+  hour_count: "N\xFAmero de horas",
+  show_graph: "Mostrar en el gr\xE1fico",
+  wind_direction: "Direcci\xF3n del viento",
+  weather_icons: "Iconos del tiempo",
+  graph_help: "Muestra u oculta las series, la direcci\xF3n del viento y los iconos del tiempo. La leyenda se adapta a las series visibles.",
+  location_required: "Introduce el nombre de un lugar antes de buscar.",
+  local_time_sun: "Hora local y sol",
+  advanced_help: "Aurora usa la ubicaci\xF3n elegida en Ajustes para la hora local, la salida y puesta del sol y el ciclo de d\xEDa y noche. Usa los campos siguientes para sustituir la ubicaci\xF3n autom\xE1tica.",
+  active_location: "Ubicaci\xF3n activa",
+  selected_location: "Lugar seleccionado",
+  no_location: "No hay ninguna ubicaci\xF3n guardada",
+  go_settings: "Ve a Ajustes y busca un lugar.",
+  manual_location: "Configurar ubicaci\xF3n manualmente",
+  latitude: "Latitud",
+  longitude: "Longitud",
+  timezone: "Zona horaria",
+  manual_help: "Normalmente no es necesario cambiar estos campos. \xDAsalos solo si la ubicaci\xF3n autom\xE1tica es incorrecta o no est\xE1 disponible.",
+  editor_title: "Ajustes de Aurora Weather Card",
+  invalid_entity: "La entidad debe ser del tipo weather.*",
+  too_few_points: "No hay suficientes datos de temperatura para trazar el gr\xE1fico.",
+  now: "Ahora",
+  rain_today: "Precipitaci\xF3n de hoy",
+  sun: "Sol",
+  choose_source: "Seleccionar fuente meteorol\xF3gica",
+  select_entity_help: "Selecciona una entidad weather.* en el editor de tarjetas.",
+  loading: "Cargando la previsi\xF3n por horas\u2026",
+  error: "Error:",
+  open_expanded: "Ampliar vista",
+  expanded_forecast: "Previsi\xF3n meteorol\xF3gica detallada",
+  close_expanded: "Cerrar la vista ampliada",
+  graph_accessible: "Iconos del tiempo, temperatura, precipitaci\xF3n, viento y rachas",
+  hours_available: "Previsi\xF3n de {count} h",
+  color_mode: "Modo de color",
+  mode_auto: "Autom\xE1tico",
+  mode_light: "Claro",
+  mode_dark: "Oscuro",
+  color_mode_help: "El modo autom\xE1tico sigue el tema de Home Assistant en las vistas normal y ampliada.",
+  forecast_received: "Previsi\xF3n recibida a las {time}",
+  source_type: "Tipo de fuente meteorol\xF3gica",
+  source_entity: "Entidad de Home Assistant",
+  source_direct: "Directa \u2014 Open-Meteo",
+  direct_help: "Obtiene la previsi\xF3n directamente para el lugar elegido. Este navegador env\xEDa sus coordenadas a Open-Meteo. Servicio gratuito para uso no comercial, sin clave de API. Se actualiza cada 30 minutos.",
+  direct_location_help: "Busca y selecciona un lugar. En modo directo, esta ubicaci\xF3n determina la previsi\xF3n.",
+  direct_location_required: "Selecciona un lugar o introduce una latitud y una longitud v\xE1lidas en Avanzado.",
+  direct_fetch_failed: "No se pudieron actualizar los datos de Open-Meteo. Se volver\xE1 a intentar en 5 minutos. La previsi\xF3n que se muestra corresponde a la \xFAltima actualizaci\xF3n correcta."
+};
+
+// src/locales/nl.json
+var nl_default = {
+  tab_config: "Instellingen",
+  tab_appearance: "Uiterlijk",
+  tab_graph: "Grafiek",
+  tab_advanced: "Geavanceerd",
+  weather_source: "Weerbron",
+  select_entity: "Weerentiteit selecteren",
+  source_help: "Gebruik de entiteit van je weerintegratie. We raden MET Norway aan.",
+  location: "Locatie",
+  location_name: "Plaatsnaam",
+  search_location: "Een plaats zoeken",
+  location_help: "Verplicht. Zoek een plaats om de naam, lokale tijd en tijden van zonsopkomst en zonsondergang in te stellen. De zoekopdracht verandert de weerbron of de voorspelling niet. Kies onder Weerbron de juiste entiteit voor een andere voorspelling.",
+  searching: "Zoeken\u2026",
+  choose_location: "Kies de juiste plaats",
+  unknown_timezone: "onbekende tijdzone",
+  no_results: "Geen resultaten. Controleer de plaatsnaam en zoek opnieuw.",
+  automatic_location: "Automatische locatie",
+  dynamic_description: "Dag- en nachtanimatie",
+  static_description: "Vaste Aurora-weergave",
+  theme: "Thema",
+  atmosphere: "Sfeer",
+  atmosphere_help: "Aurora Dynamic gebruikt het weer, het seizoen, de lokale tijd en de tijden van zonsopkomst en zonsondergang.",
+  hours: "Uren",
+  hour_count: "Aantal uren",
+  show_graph: "Tonen in grafiek",
+  wind_direction: "Windrichting",
+  weather_icons: "Weerpictogrammen",
+  graph_help: "Toon of verberg grafiekreeksen, de windrichting en weerpictogrammen. De legenda volgt de zichtbare reeksen.",
+  location_required: "Voer een plaatsnaam in voordat je zoekt.",
+  local_time_sun: "Lokale tijd en zon",
+  advanced_help: "Aurora gebruikt de locatie uit Instellingen voor de lokale tijd, zonsopkomst, zonsondergang en de dag- en nachtcyclus. Met de velden hieronder kun je de automatische locatie vervangen.",
+  active_location: "Actieve locatie",
+  selected_location: "Geselecteerde plaats",
+  no_location: "Geen locatie opgeslagen",
+  go_settings: "Ga naar Instellingen en zoek een plaats.",
+  manual_location: "Locatie handmatig instellen",
+  latitude: "Breedtegraad",
+  longitude: "Lengtegraad",
+  timezone: "Tijdzone",
+  manual_help: "Meestal hoef je deze velden niet te wijzigen. Gebruik ze alleen als de automatische locatie onjuist of niet beschikbaar is.",
+  editor_title: "Instellingen van Aurora Weather Card",
+  invalid_entity: "De entiteit moet van het type weather.* zijn",
+  too_few_points: "Onvoldoende temperatuurgegevens om de grafiek te tekenen.",
+  now: "Nu",
+  rain_today: "Neerslag vandaag",
+  sun: "Zon",
+  choose_source: "Weerbron selecteren",
+  select_entity_help: "Selecteer een weather.*-entiteit in de kaarteditor.",
+  loading: "Uurverwachting laden\u2026",
+  error: "Fout:",
+  open_expanded: "Weergave vergroten",
+  expanded_forecast: "Uitgebreide weersverwachting",
+  close_expanded: "Vergrote weergave sluiten",
+  graph_accessible: "Weerpictogrammen, temperatuur, neerslag, wind en windstoten",
+  hours_available: "Verwachting voor {count} uur",
+  color_mode: "Kleurmodus",
+  mode_auto: "Automatisch",
+  mode_light: "Licht",
+  mode_dark: "Donker",
+  color_mode_help: "De automatische modus volgt het thema van Home Assistant in de normale en vergrote weergave.",
+  forecast_received: "Verwachting ontvangen om {time}",
+  source_type: "Type weerbron",
+  source_entity: "Home Assistant-entiteit",
+  source_direct: "Direct \u2014 Open-Meteo",
+  direct_help: "Haalt de verwachting rechtstreeks op voor de gekozen plaats. Deze browser stuurt de co\xF6rdinaten naar Open-Meteo. Gratis voor niet-commercieel gebruik, zonder API-sleutel. Wordt elke 30 minuten bijgewerkt.",
+  direct_location_help: "Zoek en selecteer een plaats. In de directe modus bepaalt deze locatie de verwachting.",
+  direct_location_required: "Kies een plaats of voer onder Geavanceerd een geldige breedte- en lengtegraad in.",
+  direct_fetch_failed: "Bijwerken via Open-Meteo is mislukt. Over 5 minuten volgt een nieuwe poging. De getoonde verwachting komt van de laatste geslaagde update."
+};
+
 // src/localize.js
-var translations = { en: en_default, nb: nb_default, de: de_default };
+var translations = { en: en_default, nb: nb_default, de: de_default, fr: fr_default, es: es_default, nl: nl_default };
 function translate(hass, key, values = {}) {
   const locale = auroraLocale(hass).toLowerCase();
   const base = locale.split("-")[0];
@@ -831,13 +1044,19 @@ function haTranslation(hass, key) {
   const value = hass.localize(key);
   return typeof value === "string" && value.trim() && value !== key ? value : void 0;
 }
+var weatherFallbacks = {
+  fr: { temperature: "Temp\xE9rature", precipitation: "Pr\xE9cipitations", wind: "Vent", gust: "Rafales", humidity: "Humidit\xE9", pressure: "Pression" },
+  es: { temperature: "Temperatura", precipitation: "Precipitaci\xF3n", wind: "Viento", gust: "Rachas", humidity: "Humedad", pressure: "Presi\xF3n" },
+  nl: { temperature: "Temperatuur", precipitation: "Neerslag", wind: "Wind", gust: "Windstoten", humidity: "Luchtvochtigheid", pressure: "Luchtdruk" }
+};
 function weatherLabel(hass, key) {
   const entry = WEATHER_LABELS[key];
   if (!entry) return key;
   const [attribute, english, norwegian] = entry;
   const translated = haTranslation(hass, "ui.card.weather.attributes." + attribute);
   if (translated) return translated;
-  return /^(nb|no)(-|$)/i.test(auroraLocale(hass)) ? norwegian : english;
+  const base = auroraLocale(hass).split("-")[0];
+  return weatherFallbacks[base]?.[key] ?? (["nb", "no"].includes(base) ? norwegian : english);
 }
 function cardinalDirection(hass, bearing) {
   if (!Number.isFinite(bearing)) return "\u2013";
@@ -845,7 +1064,10 @@ function cardinalDirection(hass, bearing) {
   const direction = ["n", "ne", "e", "se", "s", "sw", "w", "nw"][index];
   const translated = haTranslation(hass, "ui.card.weather.cardinal_direction." + direction);
   if (translated) return translated;
-  return /^(nb|no)(-|$)/i.test(auroraLocale(hass)) ? ["N", "N\xD8", "\xD8", "S\xD8", "S", "SV", "V", "NV"][index] : direction.toUpperCase();
+  const base = auroraLocale(hass).split("-")[0];
+  if (base === "fr" || base === "es") return ["N", "NE", "E", "SE", "S", "SO", "O", "NO"][index];
+  if (base === "nl") return ["N", "NO", "O", "ZO", "Z", "ZW", "W", "NW"][index];
+  return ["nb", "no"].includes(base) ? ["N", "N\xD8", "\xD8", "S\xD8", "S", "SV", "V", "NV"][index] : direction.toUpperCase();
 }
 
 // src/aurora-weather-card.js
@@ -1606,7 +1828,7 @@ var AuroraWeatherCardEditor = class extends i4 {
           </span>
           <div>
             <div class="editor-title">${this._t("editor_title")}</div>
-            <div class="editor-version">v1.4.1</div>
+            <div class="editor-version">v1.4.2</div>
           </div>
         </div>
 
@@ -2084,7 +2306,7 @@ var AuroraWeatherCard = class extends i4 {
     return name;
   }
   static async getConfigElement() {
-    return document.createElement("aurora-weather-card-editor-v1-4-1");
+    return document.createElement("aurora-weather-card-editor-v1-4-2");
   }
   static getStubConfig() {
     return {
@@ -2725,7 +2947,7 @@ var AuroraWeatherCard = class extends i4 {
           ${this.config?.show_wind_gust !== false && this._hasGustData() ? b2`<span class="legend-item"><span class="legend-dot gust"></span><span>${weatherLabel(this.hass, "gust")}</span></span>` : A}
           ${this._renderForecastUpdated()}
           ${this.config.weather_source === "open_meteo" ? b2`<a class="provider-credit" href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer" @click=${(event) => event.stopPropagation()}>Weather data by Open-Meteo (CC BY 4.0)</a>` : A}
-          <span class="version">v1.4.1</span>
+          <span class="version">v1.4.2</span>
         </footer>
       </ha-card>
 
@@ -3079,8 +3301,8 @@ __publicField(AuroraWeatherCard, "styles", i`
     .info-label { white-space: normal; overflow: visible; overflow-wrap: anywhere; }
 
   `);
-if (!customElements.get("aurora-weather-card-editor-v1-4-1")) {
-  customElements.define("aurora-weather-card-editor-v1-4-1", AuroraWeatherCardEditor);
+if (!customElements.get("aurora-weather-card-editor-v1-4-2")) {
+  customElements.define("aurora-weather-card-editor-v1-4-2", AuroraWeatherCardEditor);
 }
 if (!customElements.get("aurora-weather-card")) {
   customElements.define("aurora-weather-card", AuroraWeatherCard);
@@ -3088,7 +3310,7 @@ if (!customElements.get("aurora-weather-card")) {
 window.customCards = window.customCards || [];
 var auroraPickerEntry = {
   type: "aurora-weather-card",
-  name: "Aurora Weather Card v1.4.1",
+  name: "Aurora Weather Card v1.4.2",
   preview: false,
   description: "24/48-hour weather forecast with temperature, precipitation, wind, gusts and Aurora backgrounds",
   getEntitySuggestion: (_hass, entityId) => {
@@ -3106,4 +3328,4 @@ var auroraPickerEntry = {
 var existingAuroraIndex = window.customCards.findIndex((card) => card.type === "aurora-weather-card");
 if (existingAuroraIndex >= 0) window.customCards.splice(existingAuroraIndex, 1, auroraPickerEntry);
 else window.customCards.push(auroraPickerEntry);
-console.info("%c AURORA WEATHER CARD v1.4.1 %c stable ", "color:#fff;background:#1577d3;font-weight:700", "color:#1577d3;background:#fff");
+console.info("%c AURORA WEATHER CARD v1.4.2 %c stable ", "color:#fff;background:#1577d3;font-weight:700", "color:#1577d3;background:#fff");
