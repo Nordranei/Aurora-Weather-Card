@@ -65,5 +65,7 @@
   "direct_help": "Les prévisions sont obtenues directement pour le lieu choisi. Ce navigateur envoie ses coordonnées à Open-Meteo. Service gratuit pour un usage non commercial, sans clé API. Mise à jour toutes les 30 minutes.",
   "direct_location_help": "Recherchez et sélectionnez un lieu. En mode direct, ce lieu détermine les prévisions.",
   "direct_location_required": "Choisissez un lieu ou saisissez une latitude et une longitude valides dans l’onglet Avancé.",
-  "direct_fetch_failed": "Impossible d’actualiser les données Open-Meteo. Nouvel essai dans 5 minutes. Les prévisions affichées datent de la dernière mise à jour réussie."
+  "direct_fetch_failed": "Impossible d’actualiser les données Open-Meteo. Nouvel essai dans 5 minutes. Les prévisions affichées datent de la dernière mise à jour réussie.",
+  "polar_night": "Nuit polaire",
+  "midnight_sun": "Soleil de minuit"
 }

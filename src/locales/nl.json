@@ -65,5 +65,7 @@
   "direct_help": "Haalt de verwachting rechtstreeks op voor de gekozen plaats. Deze browser stuurt de coördinaten naar Open-Meteo. Gratis voor niet-commercieel gebruik, zonder API-sleutel. Wordt elke 30 minuten bijgewerkt.",
   "direct_location_help": "Zoek en selecteer een plaats. In de directe modus bepaalt deze locatie de verwachting.",
   "direct_location_required": "Kies een plaats of voer onder Geavanceerd een geldige breedte- en lengtegraad in.",
-  "direct_fetch_failed": "Bijwerken via Open-Meteo is mislukt. Over 5 minuten volgt een nieuwe poging. De getoonde verwachting komt van de laatste geslaagde update."
+  "direct_fetch_failed": "Bijwerken via Open-Meteo is mislukt. Over 5 minuten volgt een nieuwe poging. De getoonde verwachting komt van de laatste geslaagde update.",
+  "polar_night": "Poolnacht",
+  "midnight_sun": "Middernachtzon"
 }

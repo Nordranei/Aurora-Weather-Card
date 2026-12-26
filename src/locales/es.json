@@ -65,5 +65,7 @@
   "direct_help": "Obtiene la previsión directamente para el lugar elegido. Este navegador envía sus coordenadas a Open-Meteo. Servicio gratuito para uso no comercial, sin clave de API. Se actualiza cada 30 minutos.",
   "direct_location_help": "Busca y selecciona un lugar. En modo directo, esta ubicación determina la previsión.",
   "direct_location_required": "Selecciona un lugar o introduce una latitud y una longitud válidas en Avanzado.",
-  "direct_fetch_failed": "No se pudieron actualizar los datos de Open-Meteo. Se volverá a intentar en 5 minutos. La previsión que se muestra corresponde a la última actualización correcta."
+  "direct_fetch_failed": "No se pudieron actualizar los datos de Open-Meteo. Se volverá a intentar en 5 minutos. La previsión que se muestra corresponde a la última actualización correcta.",
+  "polar_night": "Noche polar",
+  "midnight_sun": "Sol de medianoche"
 }

@@ -648,7 +648,9 @@ var en_default = {
   direct_help: "Fetches forecasts directly for the selected place. Its coordinates are sent to Open-Meteo from this browser. No API key; free service for non-commercial use. Refreshes every 30 minutes.",
   direct_location_help: "Search and select a place. In direct mode, this location determines the forecast.",
   direct_location_required: "Select a place or enter valid latitude and longitude under Advanced.",
-  direct_fetch_failed: "Could not refresh Open-Meteo. Retrying in 5 minutes; any displayed forecast is from the last successful update."
+  direct_fetch_failed: "Could not refresh Open-Meteo. Retrying in 5 minutes; any displayed forecast is from the last successful update.",
+  polar_night: "Polar night",
+  midnight_sun: "Midnight sun"
 };
 
 // src/locales/nb.json
@@ -719,7 +721,9 @@ var nb_default = {
   direct_help: "Henter prognosen direkte for valgt sted. Koordinatene sendes til Open-Meteo fra denne nettleseren. Ingen API-n\xF8kkel; gratis tjeneste for ikke-kommersiell bruk. Oppdateres hvert 30. minutt.",
   direct_location_help: "S\xF8k og velg et sted. I direkte modus bestemmer dette stedet v\xE6rprognosen.",
   direct_location_required: "Velg et sted, eller oppgi gyldig breddegrad og lengdegrad under Avansert.",
-  direct_fetch_failed: "Kunne ikke oppdatere fra Open-Meteo. Pr\xF8ver igjen om 5 minutter; eventuell vist prognose er fra siste vellykkede oppdatering."
+  direct_fetch_failed: "Kunne ikke oppdatere fra Open-Meteo. Pr\xF8ver igjen om 5 minutter; eventuell vist prognose er fra siste vellykkede oppdatering.",
+  polar_night: "M\xF8rketid",
+  midnight_sun: "Midnattssol"
 };
 
 // src/locales/de.json
@@ -790,7 +794,9 @@ var de_default = {
   direct_help: "L\xE4dt die Prognose direkt f\xFCr den gew\xE4hlten Ort. Die Koordinaten werden von diesem Browser an Open-Meteo gesendet. Kein API-Schl\xFCssel; kostenlos f\xFCr nichtkommerzielle Nutzung. Aktualisierung alle 30 Minuten.",
   direct_location_help: "Suche und w\xE4hle einen Ort. Im Direktmodus bestimmt dieser Ort die Wetterprognose.",
   direct_location_required: "W\xE4hle einen Ort oder trage g\xFCltige Koordinaten unter Erweitert ein.",
-  direct_fetch_failed: "Open-Meteo konnte nicht aktualisiert werden. Neuer Versuch in 5 Minuten; eine angezeigte Prognose stammt von der letzten erfolgreichen Aktualisierung."
+  direct_fetch_failed: "Open-Meteo konnte nicht aktualisiert werden. Neuer Versuch in 5 Minuten; eine angezeigte Prognose stammt von der letzten erfolgreichen Aktualisierung.",
+  polar_night: "Polarnacht",
+  midnight_sun: "Mitternachtssonne"
 };
 
 // src/locales/fr.json
@@ -861,7 +867,9 @@ var fr_default = {
   direct_help: "Les pr\xE9visions sont obtenues directement pour le lieu choisi. Ce navigateur envoie ses coordonn\xE9es \xE0 Open-Meteo. Service gratuit pour un usage non commercial, sans cl\xE9 API. Mise \xE0 jour toutes les 30 minutes.",
   direct_location_help: "Recherchez et s\xE9lectionnez un lieu. En mode direct, ce lieu d\xE9termine les pr\xE9visions.",
   direct_location_required: "Choisissez un lieu ou saisissez une latitude et une longitude valides dans l\u2019onglet Avanc\xE9.",
-  direct_fetch_failed: "Impossible d\u2019actualiser les donn\xE9es Open-Meteo. Nouvel essai dans 5 minutes. Les pr\xE9visions affich\xE9es datent de la derni\xE8re mise \xE0 jour r\xE9ussie."
+  direct_fetch_failed: "Impossible d\u2019actualiser les donn\xE9es Open-Meteo. Nouvel essai dans 5 minutes. Les pr\xE9visions affich\xE9es datent de la derni\xE8re mise \xE0 jour r\xE9ussie.",
+  polar_night: "Nuit polaire",
+  midnight_sun: "Soleil de minuit"
 };
 
 // src/locales/es.json
@@ -932,7 +940,9 @@ var es_default = {
   direct_help: "Obtiene la previsi\xF3n directamente para el lugar elegido. Este navegador env\xEDa sus coordenadas a Open-Meteo. Servicio gratuito para uso no comercial, sin clave de API. Se actualiza cada 30 minutos.",
   direct_location_help: "Busca y selecciona un lugar. En modo directo, esta ubicaci\xF3n determina la previsi\xF3n.",
   direct_location_required: "Selecciona un lugar o introduce una latitud y una longitud v\xE1lidas en Avanzado.",
-  direct_fetch_failed: "No se pudieron actualizar los datos de Open-Meteo. Se volver\xE1 a intentar en 5 minutos. La previsi\xF3n que se muestra corresponde a la \xFAltima actualizaci\xF3n correcta."
+  direct_fetch_failed: "No se pudieron actualizar los datos de Open-Meteo. Se volver\xE1 a intentar en 5 minutos. La previsi\xF3n que se muestra corresponde a la \xFAltima actualizaci\xF3n correcta.",
+  polar_night: "Noche polar",
+  midnight_sun: "Sol de medianoche"
 };
 
 // src/locales/nl.json
@@ -1003,7 +1013,9 @@ var nl_default = {
   direct_help: "Haalt de verwachting rechtstreeks op voor de gekozen plaats. Deze browser stuurt de co\xF6rdinaten naar Open-Meteo. Gratis voor niet-commercieel gebruik, zonder API-sleutel. Wordt elke 30 minuten bijgewerkt.",
   direct_location_help: "Zoek en selecteer een plaats. In de directe modus bepaalt deze locatie de verwachting.",
   direct_location_required: "Kies een plaats of voer onder Geavanceerd een geldige breedte- en lengtegraad in.",
-  direct_fetch_failed: "Bijwerken via Open-Meteo is mislukt. Over 5 minuten volgt een nieuwe poging. De getoonde verwachting komt van de laatste geslaagde update."
+  direct_fetch_failed: "Bijwerken via Open-Meteo is mislukt. Over 5 minuten volgt een nieuwe poging. De getoonde verwachting komt van de laatste geslaagde update.",
+  polar_night: "Poolnacht",
+  midnight_sun: "Middernachtzon"
 };
 
 // src/localize.js
@@ -1310,29 +1322,16 @@ function windToMs(value, unit) {
   console.warn(`[Aurora Weather Card] Unknown wind speed unit "${unit}"; assuming m/s.`);
   return v2;
 }
-function solarEventUtc(date, latitude, longitude, sunrise = true) {
-  const lat = Number(latitude), lon = Number(longitude);
-  if (!Number.isFinite(lat) || !Number.isFinite(lon) || Math.abs(lat) > 90 || Math.abs(lon) > 180) return null;
-  const rad = Math.PI / 180, deg = 180 / Math.PI;
-  const start = Date.UTC(date.getUTCFullYear(), 0, 0);
-  const day = Math.floor((Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate()) - start) / 864e5);
-  const lngHour = lon / 15;
-  const t3 = day + ((sunrise ? 6 : 18) - lngHour) / 24;
-  const M2 = 0.9856 * t3 - 3.289;
-  let L2 = M2 + 1.916 * Math.sin(M2 * rad) + 0.02 * Math.sin(2 * M2 * rad) + 282.634;
-  L2 = (L2 + 360) % 360;
-  let RA = Math.atan(0.91764 * Math.tan(L2 * rad)) * deg;
-  RA = (RA + 360) % 360;
-  RA = (RA + (Math.floor(L2 / 90) * 90 - Math.floor(RA / 90) * 90)) / 15;
-  const sinDec = 0.39782 * Math.sin(L2 * rad);
-  const cosDec = Math.cos(Math.asin(sinDec));
-  const cosH = (Math.cos(90.833 * rad) - sinDec * Math.sin(lat * rad)) / (cosDec * Math.cos(lat * rad));
-  if (cosH > 1 || cosH < -1) return null;
-  let H2 = sunrise ? 360 - Math.acos(cosH) * deg : Math.acos(cosH) * deg;
-  H2 /= 15;
-  let utcHour = H2 + RA - 0.06571 * t3 - 6.622 - lngHour;
-  utcHour = (utcHour + 24) % 24;
-  return new Date(Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate()) + utcHour * 36e5);
+function aboveHorizon(ms, lat, lon) {
+  const rad = Math.PI / 180;
+  const days = ms / 864e5 - 10957.5;
+  const anomaly = (357.529 + 0.98560028 * days) * rad;
+  const longitude = (280.459 + 0.98564736 * days + 1.915 * Math.sin(anomaly) + 0.02 * Math.sin(2 * anomaly)) * rad;
+  const tilt = (23.439 - 36e-8 * days) * rad;
+  const ra = Math.atan2(Math.cos(tilt) * Math.sin(longitude), Math.cos(longitude));
+  const dec = Math.asin(Math.sin(tilt) * Math.sin(longitude));
+  const angle = (280.46061837 + 360.98564736629 * days + lon) * rad - ra;
+  return Math.sin(lat * rad) * Math.sin(dec) + Math.cos(lat * rad) * Math.cos(dec) * Math.cos(angle) >= Math.sin(-0.833 * rad);
 }
 function formatInTimeZone(date, timeZone, locale = "en") {
   if (!(date instanceof Date) || !Number.isFinite(date.getTime())) return "\u2013";
@@ -1828,7 +1827,7 @@ var AuroraWeatherCardEditor = class extends i4 {
           </span>
           <div>
             <div class="editor-title">${this._t("editor_title")}</div>
-            <div class="editor-version">v1.4.2</div>
+            <div class="editor-version">v1.4.3</div>
           </div>
         </div>
 
@@ -2306,7 +2305,7 @@ var AuroraWeatherCard = class extends i4 {
     return name;
   }
   static async getConfigElement() {
-    return document.createElement("aurora-weather-card-editor-v1-4-2");
+    return document.createElement("aurora-weather-card-editor-v1-4-3");
   }
   static getStubConfig() {
     return {
@@ -2526,8 +2525,7 @@ var AuroraWeatherCard = class extends i4 {
     const now = /* @__PURE__ */ new Date();
     let isNight;
     if (hasLocation) {
-      const rise = solarEventUtc(now, lat, lon, true), set = solarEventUtc(now, lat, lon, false);
-      isNight = rise && set ? now < rise || now >= set : hourInTimeZone(now, timeZone) < 6 || hourInTimeZone(now, timeZone) >= 21;
+      isNight = !aboveHorizon(now.getTime(), lat, lon);
     } else {
       const sunState = this.hass?.states?.["sun.sun"]?.state;
       const h3 = hourInTimeZone(now, timeZone);
@@ -2547,6 +2545,7 @@ var AuroraWeatherCard = class extends i4 {
     const attrs = state?.attributes || {};
     const firstNumber = (...values) => {
       for (const value of values) {
+        if (value == null || value === "") continue;
         const number = Number(value);
         if (Number.isFinite(number)) return number;
       }
@@ -2580,14 +2579,48 @@ var AuroraWeatherCard = class extends i4 {
       return { ...coords, timeZone: this.config?.time_zone || this._directTimeZone || "UTC", automatic: false };
     }
     const automatic = this._weatherLocation();
-    const manualLat = Number(this.config?.latitude);
-    const manualLon = Number(this.config?.longitude);
+    const selected = directCoordinates(this.config);
+    const entity = directCoordinates(automatic);
     return {
-      latitude: Number.isFinite(automatic.latitude) ? automatic.latitude : Number.isFinite(manualLat) ? manualLat : void 0,
-      longitude: Number.isFinite(automatic.longitude) ? automatic.longitude : Number.isFinite(manualLon) ? manualLon : void 0,
-      timeZone: automatic.timeZone || this.config?.time_zone || this.hass?.config?.time_zone || void 0,
-      automatic: Number.isFinite(automatic.latitude) && Number.isFinite(automatic.longitude)
+      ...selected || entity,
+      timeZone: this.config?.time_zone || automatic.timeZone || this.hass?.config?.time_zone || void 0,
+      automatic: !selected && !!entity
     };
+  }
+  // Locate both ends of the actual local day, including daylight saving transitions.
+  _solarEvents(now, location) {
+    const { latitude, longitude, timeZone } = location;
+    const day = this._localDayKey(now);
+    const key = [day, latitude, longitude, timeZone].join("|");
+    if (this._solarCache?.key === key) return this._solarCache;
+    const midnight = (lo, hi, before) => {
+      while (hi - lo > 1) {
+        const mid = Math.floor((lo + hi) / 2);
+        if (before(this._localDayKey(new Date(mid)))) lo = mid;
+        else hi = mid;
+      }
+      return hi;
+    };
+    const ms = now.getTime();
+    const start = midnight(ms - 36 * 36e5, ms, (d3) => d3 < day);
+    const end = midnight(ms, ms + 36 * 36e5, (d3) => d3 <= day);
+    const events = { key };
+    const visible = (t3) => aboveHorizon(t3, latitude, longitude);
+    let up = visible(start - 1);
+    for (let t3 = start; t3 < end; t3 += 6e4) {
+      let lo = t3 - 1, hi = Math.min(t3 + 6e4, end) - 1;
+      if (visible(hi) === up) continue;
+      while (hi - lo > 1e3) {
+        const mid = Math.floor((lo + hi) / 2);
+        if (visible(mid) === up) lo = mid;
+        else hi = mid;
+      }
+      events[up ? "sunset" : "sunrise"] = new Date(hi);
+      up = !up;
+    }
+    if (!events.sunrise && !events.sunset) events.status = up ? "midnight_sun" : "polar_night";
+    this._solarCache = events;
+    return events;
   }
   _cardTimeZone() {
     return this._effectiveLocation().timeZone;
@@ -2854,9 +2887,7 @@ var AuroraWeatherCard = class extends i4 {
     const lat = location.latitude, lon = location.longitude;
     const hasLocation = Number.isFinite(lat) && Number.isFinite(lon);
     const timeZone = location.timeZone;
-    const solarDate = current?.time instanceof Date ? current.time : /* @__PURE__ */ new Date();
-    const localSunrise = hasLocation ? solarEventUtc(solarDate, lat, lon, true) : null;
-    const localSunset = hasLocation ? solarEventUtc(solarDate, lat, lon, false) : null;
+    const events = hasLocation ? this._solarEvents(/* @__PURE__ */ new Date(), location) : { sunrise: sun.next_rising, sunset: sun.next_setting };
     const fmt = (v2) => {
       if (!v2) return "\u2013";
       const d3 = v2 instanceof Date ? v2 : new Date(v2);
@@ -2872,8 +2903,9 @@ var AuroraWeatherCard = class extends i4 {
       dir,
       dirArrow,
       dirRotation,
-      sunrise: fmt(localSunrise || sun.next_rising),
-      sunset: fmt(localSunset || sun.next_setting)
+      sunrise: fmt(events.sunrise),
+      sunset: fmt(events.sunset),
+      solarStatus: events.status ? this._t(events.status) : null
     };
   }
   _renderExpandedInfo() {
@@ -2911,7 +2943,7 @@ var AuroraWeatherCard = class extends i4 {
       ${Number.isFinite(d3.gust) ? b2`<div class="info-tile">${windIcon("gust-svg")}<div><div class="info-label">${weatherLabel(this.hass, "gust")}</div><div class="info-value">${val(d3.gust)} <small>m/s</small></div></div></div>` : A}
       <div class="info-tile">${droplet}<div><div class="info-label">${weatherLabel(this.hass, "humidity")}</div><div class="info-value">${val(d3.humidity, 0)}<small>%</small></div></div></div>
       <div class="info-tile">${pressure}<div><div class="info-label">${weatherLabel(this.hass, "pressure")}</div><div class="info-value">${val(d3.pressure, 0)} <small>hPa</small></div></div></div>
-      <div class="info-tile">${sun}<div><div class="info-label">${this._t("sun")}</div><div class="info-value sun-value">${d3.sunrise} / ${d3.sunset}</div></div></div>
+      <div class="info-tile">${sun}<div><div class="info-label">${this._t("sun")}</div><div class="info-value sun-value">${d3.solarStatus || [d3.sunrise, d3.sunset].join(" / ")}</div></div></div>
     </div>`;
   }
   render() {
@@ -2947,7 +2979,7 @@ var AuroraWeatherCard = class extends i4 {
           ${this.config?.show_wind_gust !== false && this._hasGustData() ? b2`<span class="legend-item"><span class="legend-dot gust"></span><span>${weatherLabel(this.hass, "gust")}</span></span>` : A}
           ${this._renderForecastUpdated()}
           ${this.config.weather_source === "open_meteo" ? b2`<a class="provider-credit" href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer" @click=${(event) => event.stopPropagation()}>Weather data by Open-Meteo (CC BY 4.0)</a>` : A}
-          <span class="version">v1.4.2</span>
+          <span class="version">v1.4.3</span>
         </footer>
       </ha-card>
 
@@ -3257,7 +3289,7 @@ __publicField(AuroraWeatherCard, "styles", i`
     .wind-direction{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:700;color:#d7e3ec}
     .dir-arrow{position:relative;display:inline-block;width:3px;height:13px;border-radius:2px;background:#d7e3ec;transform-origin:50% 50%;filter:drop-shadow(0 0 3px rgba(210,235,255,.7))}
     .dir-arrow::before{content:"";position:absolute;left:50%;top:-2px;width:7px;height:7px;border-left:2px solid #d7e3ec;border-top:2px solid #d7e3ec;transform:translateX(-50%) rotate(45deg)}
-    .info-label{color:#cbd5df;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.info-value{color:#f5f8fb;font-size:18px;line-height:1.15;white-space:nowrap}.info-value small{font-size:10px;color:#c8d2dc}.info-sub{margin-top:2px;color:#aeb9c6;font-size:9px}.sun-value{font-size:13px}
+    .info-label{color:#cbd5df;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.info-value{color:#f5f8fb;font-size:18px;line-height:1.15;white-space:nowrap}.info-value small{font-size:10px;color:#c8d2dc}.info-sub{margin-top:2px;color:#aeb9c6;font-size:9px}.sun-value{font-size:13px;white-space:normal;overflow-wrap:anywhere}
     @media(max-width:900px){.expanded-info{grid-template-columns:repeat(4,minmax(0,1fr))}}
 
     /* Translations can be longer than the original Norwegian labels. */
@@ -3301,8 +3333,8 @@ __publicField(AuroraWeatherCard, "styles", i`
     .info-label { white-space: normal; overflow: visible; overflow-wrap: anywhere; }
 
   `);
-if (!customElements.get("aurora-weather-card-editor-v1-4-2")) {
-  customElements.define("aurora-weather-card-editor-v1-4-2", AuroraWeatherCardEditor);
+if (!customElements.get("aurora-weather-card-editor-v1-4-3")) {
+  customElements.define("aurora-weather-card-editor-v1-4-3", AuroraWeatherCardEditor);
 }
 if (!customElements.get("aurora-weather-card")) {
   customElements.define("aurora-weather-card", AuroraWeatherCard);
@@ -3310,7 +3342,7 @@ if (!customElements.get("aurora-weather-card")) {
 window.customCards = window.customCards || [];
 var auroraPickerEntry = {
   type: "aurora-weather-card",
-  name: "Aurora Weather Card v1.4.2",
+  name: "Aurora Weather Card v1.4.3",
   preview: false,
   description: "24/48-hour weather forecast with temperature, precipitation, wind, gusts and Aurora backgrounds",
   getEntitySuggestion: (_hass, entityId) => {
@@ -3328,4 +3360,4 @@ var auroraPickerEntry = {
 var existingAuroraIndex = window.customCards.findIndex((card) => card.type === "aurora-weather-card");
 if (existingAuroraIndex >= 0) window.customCards.splice(existingAuroraIndex, 1, auroraPickerEntry);
 else window.customCards.push(auroraPickerEntry);
-console.info("%c AURORA WEATHER CARD v1.4.2 %c stable ", "color:#fff;background:#1577d3;font-weight:700", "color:#1577d3;background:#fff");
+console.info("%c AURORA WEATHER CARD v1.4.3 %c stable ", "color:#fff;background:#1577d3;font-weight:700", "color:#1577d3;background:#fff");

@@ -65,5 +65,7 @@
   "direct_help": "Henter prognosen direkte for valgt sted. Koordinatene sendes til Open-Meteo fra denne nettleseren. Ingen API-nøkkel; gratis tjeneste for ikke-kommersiell bruk. Oppdateres hvert 30. minutt.",
   "direct_location_help": "Søk og velg et sted. I direkte modus bestemmer dette stedet værprognosen.",
   "direct_location_required": "Velg et sted, eller oppgi gyldig breddegrad og lengdegrad under Avansert.",
-  "direct_fetch_failed": "Kunne ikke oppdatere fra Open-Meteo. Prøver igjen om 5 minutter; eventuell vist prognose er fra siste vellykkede oppdatering."
+  "direct_fetch_failed": "Kunne ikke oppdatere fra Open-Meteo. Prøver igjen om 5 minutter; eventuell vist prognose er fra siste vellykkede oppdatering.",
+  "polar_night": "Mørketid",
+  "midnight_sun": "Midnattssol"
 }

@@ -65,5 +65,7 @@
   "direct_help": "Fetches forecasts directly for the selected place. Its coordinates are sent to Open-Meteo from this browser. No API key; free service for non-commercial use. Refreshes every 30 minutes.",
   "direct_location_help": "Search and select a place. In direct mode, this location determines the forecast.",
   "direct_location_required": "Select a place or enter valid latitude and longitude under Advanced.",
-  "direct_fetch_failed": "Could not refresh Open-Meteo. Retrying in 5 minutes; any displayed forecast is from the last successful update."
+  "direct_fetch_failed": "Could not refresh Open-Meteo. Retrying in 5 minutes; any displayed forecast is from the last successful update.",
+  "polar_night": "Polar night",
+  "midnight_sun": "Midnight sun"
 }

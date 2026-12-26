@@ -1,9 +1,7 @@
-# Aurora Weather Card v1.4.2
+# Aurora Weather Card v1.4.3
 
-French, Spanish and Dutch are now available in the compact card, expanded forecast and visual editor. Aurora follows your Home Assistant language automatically, including regional variants. English, Norwegian Bokmål and German remain supported.
+- Fix #2: selected coordinates and time zone take precedence over weather entity metadata for local sun times. The forecast source stays unchanged.
+- Show polar night and midnight sun in all six languages. The dynamic background follows the local solar altitude.
+- Calculate sunrise and sunset independently for the current local day. A dash indicates a missing event. Home Assistant sun times are used only when no valid coordinates are available in entity mode.
 
-If Home Assistant lacks a weather label or compass direction, Aurora provides a local translation for the three new languages.
-
-## Upgrade
-
-Update through HACS and reload the dashboard on each device. Your existing card configuration stays valid. For manual installations, replace aurora-weather-card.js and update the resource URL to use ?v=1.4.2.
+Solar times are estimates for a clear horizon. Local terrain can affect visible sunrise and sunset.

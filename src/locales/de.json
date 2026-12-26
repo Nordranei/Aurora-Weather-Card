@@ -65,5 +65,7 @@
   "direct_help": "Lädt die Prognose direkt für den gewählten Ort. Die Koordinaten werden von diesem Browser an Open-Meteo gesendet. Kein API-Schlüssel; kostenlos für nichtkommerzielle Nutzung. Aktualisierung alle 30 Minuten.",
   "direct_location_help": "Suche und wähle einen Ort. Im Direktmodus bestimmt dieser Ort die Wetterprognose.",
   "direct_location_required": "Wähle einen Ort oder trage gültige Koordinaten unter Erweitert ein.",
-  "direct_fetch_failed": "Open-Meteo konnte nicht aktualisiert werden. Neuer Versuch in 5 Minuten; eine angezeigte Prognose stammt von der letzten erfolgreichen Aktualisierung."
+  "direct_fetch_failed": "Open-Meteo konnte nicht aktualisiert werden. Neuer Versuch in 5 Minuten; eine angezeigte Prognose stammt von der letzten erfolgreichen Aktualisierung.",
+  "polar_night": "Polarnacht",
+  "midnight_sun": "Mitternachtssonne"
 }

@@ -116,11 +116,11 @@ The GRAPH options apply to compact and expanded views. Existing configurations k
 
 CONFIG can search for a place name through Open-Meteo geocoding and save the selected coordinates and time zone. ADVANCED provides manual fallback fields. In entity mode, changing the display location does not relocate that entity's forecast. In direct mode, the selected coordinates determine the forecast.
 
-### Upgrading to v1.4.2
+### Upgrading to v1.4.3
 
 Update through HACS and reload your browser. Existing dashboards keep `type: custom:aurora-weather-card`.
 
-For manual installations, replace the resource file and append `?v=1.4.2` to its URL. Development-build users should change `custom:aurora-weather-card-dev` to `custom:aurora-weather-card` when switching to the stable resource.
+For manual installations, replace the resource file and append `?v=1.4.3` to its URL. Development-build users should change `custom:aurora-weather-card-dev` to `custom:aurora-weather-card` when switching to the stable resource.
 
 ## Visual editor
 
@@ -133,6 +133,12 @@ Aurora Weather Card includes a visual configuration editor for Home Assistant.
 ### Appearance
 
 ![Aurora Weather Card v1.4.1 appearance editor](screenshots/aurora-v1.4.1-editor-appearance.png)
+
+## What's new in v1.4.3
+
+- Fix #2: selected coordinates and time zone take precedence over weather entity metadata for local sun times. The forecast source stays unchanged.
+- Show polar night and midnight sun in all six languages. The dynamic background follows the local solar altitude.
+- Calculate sunrise and sunset independently for the current local day. A dash indicates a missing event. Home Assistant sun times are used only when no valid coordinates are available in entity mode.
 
 ## What's new in v1.4.2
 

@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 
 This project follows Semantic Versioning.
 
+## [1.4.3] - Unreleased
+
+- Fix #2: selected coordinates and time zone take precedence over weather entity metadata for local sun times. The forecast source stays unchanged.
+- Show polar night and midnight sun in all six languages. The dynamic background follows the local solar altitude.
+- Calculate sunrise and sunset independently for the current local day. A dash indicates a missing event. Home Assistant sun times are used only when no valid coordinates are available in entity mode.
+
 ## [1.4.2] - 2026-12-18
 
 - Add French, Spanish and Dutch translations for both forecast views and the visual editor, including regional language variants.

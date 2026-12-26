@@ -1,4 +1,4 @@
-// Aurora Weather Card v1.4.2 — baseline: v1.3-dev-step9b
+// Aurora Weather Card v1.4.3 — baseline: v1.3-dev-step9b
 import { LitElement, css, html, nothing, svg } from 'lit';
 import { auroraLocale, weatherLabel, cardinalDirection, translate, textDirection } from './localize.js';
 
@@ -223,29 +223,19 @@ function windToMs(value, unit) {
 
 
 
-function solarEventUtc(date, latitude, longitude, sunrise = true) {
-  const lat = Number(latitude), lon = Number(longitude);
-  if (!Number.isFinite(lat) || !Number.isFinite(lon) || Math.abs(lat) > 90 || Math.abs(lon) > 180) return null;
-  const rad = Math.PI / 180, deg = 180 / Math.PI;
-  const start = Date.UTC(date.getUTCFullYear(), 0, 0);
-  const day = Math.floor((Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate()) - start) / 86400000);
-  const lngHour = lon / 15;
-  const t = day + (((sunrise ? 6 : 18) - lngHour) / 24);
-  const M = (0.9856 * t) - 3.289;
-  let L = M + 1.916 * Math.sin(M * rad) + 0.020 * Math.sin(2 * M * rad) + 282.634;
-  L = (L + 360) % 360;
-  let RA = Math.atan(0.91764 * Math.tan(L * rad)) * deg;
-  RA = (RA + 360) % 360;
-  RA = (RA + (Math.floor(L / 90) * 90 - Math.floor(RA / 90) * 90)) / 15;
-  const sinDec = 0.39782 * Math.sin(L * rad);
-  const cosDec = Math.cos(Math.asin(sinDec));
-  const cosH = (Math.cos(90.833 * rad) - sinDec * Math.sin(lat * rad)) / (cosDec * Math.cos(lat * rad));
-  if (cosH > 1 || cosH < -1) return null;
-  let H = sunrise ? 360 - Math.acos(cosH) * deg : Math.acos(cosH) * deg;
-  H /= 15;
-  let utcHour = H + RA - 0.06571 * t - 6.622 - lngHour;
-  utcHour = (utcHour + 24) % 24;
-  return new Date(Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate()) + utcHour * 3600000);
+// Solar altitude relative to the standard apparent sunrise horizon (-0.833 degrees).
+function aboveHorizon(ms, lat, lon) {
+  const rad = Math.PI / 180;
+  const days = ms / 86400000 - 10957.5; // Days since J2000 noon UTC
+  const anomaly = (357.529 + 0.98560028 * days) * rad;
+  const longitude = (280.459 + 0.98564736 * days + 1.915 * Math.sin(anomaly)
+    + 0.020 * Math.sin(2 * anomaly)) * rad;
+  const tilt = (23.439 - 0.00000036 * days) * rad;
+  const ra = Math.atan2(Math.cos(tilt) * Math.sin(longitude), Math.cos(longitude));
+  const dec = Math.asin(Math.sin(tilt) * Math.sin(longitude));
+  const angle = (280.46061837 + 360.98564736629 * days + lon) * rad - ra;
+  return Math.sin(lat * rad) * Math.sin(dec) + Math.cos(lat * rad) * Math.cos(dec)
+    * Math.cos(angle) >= Math.sin(-0.833 * rad);
 }
 
 function formatInTimeZone(date, timeZone, locale = 'en') {
@@ -779,7 +769,7 @@ class AuroraWeatherCardEditor extends LitElement {
           </span>
           <div>
             <div class="editor-title">${this._t('editor_title')}</div>
-            <div class="editor-version">v1.4.2</div>
+            <div class="editor-version">v1.4.3</div>
           </div>
         </div>
 
@@ -1255,7 +1245,7 @@ class AuroraWeatherCard extends LitElement {
   }
 
   static async getConfigElement() {
-    return document.createElement('aurora-weather-card-editor-v1-4-2');
+    return document.createElement('aurora-weather-card-editor-v1-4-3');
   }
 
   static properties = {
@@ -1503,8 +1493,7 @@ class AuroraWeatherCard extends LitElement {
     const now = new Date();
     let isNight;
     if (hasLocation) {
-      const rise = solarEventUtc(now, lat, lon, true), set = solarEventUtc(now, lat, lon, false);
-      isNight = rise && set ? (now < rise || now >= set) : (hourInTimeZone(now, timeZone) < 6 || hourInTimeZone(now, timeZone) >= 21);
+      isNight = !aboveHorizon(now.getTime(), lat, lon);
     } else {
       const sunState = this.hass?.states?.['sun.sun']?.state;
       const h = hourInTimeZone(now, timeZone);
@@ -1536,6 +1525,7 @@ class AuroraWeatherCard extends LitElement {
 
     const firstNumber = (...values) => {
       for (const value of values) {
+        if (value == null || value === "") continue;
         const number = Number(value);
         if (Number.isFinite(number)) return number;
       }
@@ -1579,19 +1569,51 @@ class AuroraWeatherCard extends LitElement {
       return {...coords,timeZone:this.config?.time_zone||this._directTimeZone||'UTC',automatic:false};
     }
     const automatic = this._weatherLocation();
-    const manualLat = Number(this.config?.latitude);
-    const manualLon = Number(this.config?.longitude);
-
+    const selected = directCoordinates(this.config);
+    const entity = directCoordinates(automatic);
     return {
-      latitude: Number.isFinite(automatic.latitude)
-        ? automatic.latitude
-        : (Number.isFinite(manualLat) ? manualLat : undefined),
-      longitude: Number.isFinite(automatic.longitude)
-        ? automatic.longitude
-        : (Number.isFinite(manualLon) ? manualLon : undefined),
-      timeZone: automatic.timeZone || this.config?.time_zone || this.hass?.config?.time_zone || undefined,
-      automatic: Number.isFinite(automatic.latitude) && Number.isFinite(automatic.longitude),
+      ...(selected || entity),
+      timeZone: this.config?.time_zone || automatic.timeZone || this.hass?.config?.time_zone || undefined,
+      automatic: !selected && !!entity,
     };
+  }
+
+  // Locate both ends of the actual local day, including daylight saving transitions.
+  _solarEvents(now, location) {
+    const { latitude, longitude, timeZone } = location;
+    const day = this._localDayKey(now);
+    const key = [day, latitude, longitude, timeZone].join('|');
+    if (this._solarCache?.key === key) return this._solarCache;
+
+    const midnight = (lo, hi, before) => {
+      while (hi - lo > 1) {
+        const mid = Math.floor((lo + hi) / 2);
+        if (before(this._localDayKey(new Date(mid)))) lo = mid;
+        else hi = mid;
+      }
+      return hi;
+    };
+    const ms = now.getTime();
+    const start = midnight(ms - 36*3600000, ms, d => d < day);
+    const end = midnight(ms, ms + 36*3600000, d => d <= day);
+    const events = { key };
+    const visible = t => aboveHorizon(t, latitude, longitude);
+    let up = visible(start - 1);
+    // Search independently so days with just one event retain that event.
+    for (let t = start; t < end; t += 60000) {
+      let lo = t - 1, hi = Math.min(t + 60000, end) - 1;
+      if (visible(hi) === up) continue;
+      while (hi - lo > 1000) {
+        const mid = Math.floor((lo + hi) / 2);
+        if (visible(mid) === up) lo = mid;
+        else hi = mid;
+      }
+      events[up ? 'sunset' : 'sunrise'] = new Date(hi);
+      up = !up;
+    }
+    if (!events.sunrise && !events.sunset) events.status = up ? 'midnight_sun' : 'polar_night';
+    this._solarCache = events;
+    return events;
   }
 
   _cardTimeZone() {
@@ -1890,16 +1912,16 @@ class AuroraWeatherCard extends LitElement {
     const lat=location.latitude, lon=location.longitude;
     const hasLocation=Number.isFinite(lat)&&Number.isFinite(lon);
     const timeZone=location.timeZone;
-    const solarDate=current?.time instanceof Date?current.time:new Date();
-    const localSunrise=hasLocation?solarEventUtc(solarDate,lat,lon,true):null;
-    const localSunset=hasLocation?solarEventUtc(solarDate,lat,lon,false):null;
+    const events = hasLocation ? this._solarEvents(new Date(), location)
+      : { sunrise: sun.next_rising, sunset: sun.next_setting };
     const fmt=(v)=>{ if(!v)return '–'; const d=v instanceof Date?v:new Date(v); return formatInTimeZone(d,timeZone,auroraLocale(this.hass)); };
     return {
       temp:current?.temperature ?? null, rainToday,
       wind:num(now.windSpeed,windToMs(a.wind_speed,a.wind_speed_unit||'m/s')),
       gust:num(now.windGust,windToMs(a.wind_gust_speed,a.wind_speed_unit||'m/s')),
       humidity:num(a.humidity), pressure:num(a.pressure), dir, dirArrow, dirRotation,
-      sunrise:fmt(localSunrise||sun.next_rising), sunset:fmt(localSunset||sun.next_setting)
+      sunrise:fmt(events.sunrise), sunset:fmt(events.sunset),
+      solarStatus: events.status ? this._t(events.status) : null
     };
   }
 
@@ -1940,7 +1962,7 @@ class AuroraWeatherCard extends LitElement {
       ${Number.isFinite(d.gust) ? html`<div class="info-tile">${windIcon('gust-svg')}<div><div class="info-label">${weatherLabel(this.hass, 'gust')}</div><div class="info-value">${val(d.gust)} <small>m/s</small></div></div></div>` : nothing}
       <div class="info-tile">${droplet}<div><div class="info-label">${weatherLabel(this.hass, 'humidity')}</div><div class="info-value">${val(d.humidity,0)}<small>%</small></div></div></div>
       <div class="info-tile">${pressure}<div><div class="info-label">${weatherLabel(this.hass, 'pressure')}</div><div class="info-value">${val(d.pressure,0)} <small>hPa</small></div></div></div>
-      <div class="info-tile">${sun}<div><div class="info-label">${this._t('sun')}</div><div class="info-value sun-value">${d.sunrise} / ${d.sunset}</div></div></div>
+      <div class="info-tile">${sun}<div><div class="info-label">${this._t('sun')}</div><div class="info-value sun-value">${d.solarStatus || [d.sunrise, d.sunset].join(" / ")}</div></div></div>
     </div>`;
   }
 
@@ -1979,7 +2001,7 @@ class AuroraWeatherCard extends LitElement {
           ${this.config?.show_wind_gust !== false && this._hasGustData() ? html`<span class="legend-item"><span class="legend-dot gust"></span><span>${weatherLabel(this.hass, 'gust')}</span></span>` : nothing}
           ${this._renderForecastUpdated()}
           ${this.config.weather_source==='open_meteo' ? html`<a class="provider-credit" href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer" @click=${event=>event.stopPropagation()}>Weather data by Open-Meteo (CC BY 4.0)</a>` : nothing}
-          <span class="version">v1.4.2</span>
+          <span class="version">v1.4.3</span>
         </footer>
       </ha-card>
 
@@ -2279,7 +2301,7 @@ class AuroraWeatherCard extends LitElement {
     .wind-direction{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:700;color:#d7e3ec}
     .dir-arrow{position:relative;display:inline-block;width:3px;height:13px;border-radius:2px;background:#d7e3ec;transform-origin:50% 50%;filter:drop-shadow(0 0 3px rgba(210,235,255,.7))}
     .dir-arrow::before{content:"";position:absolute;left:50%;top:-2px;width:7px;height:7px;border-left:2px solid #d7e3ec;border-top:2px solid #d7e3ec;transform:translateX(-50%) rotate(45deg)}
-    .info-label{color:#cbd5df;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.info-value{color:#f5f8fb;font-size:18px;line-height:1.15;white-space:nowrap}.info-value small{font-size:10px;color:#c8d2dc}.info-sub{margin-top:2px;color:#aeb9c6;font-size:9px}.sun-value{font-size:13px}
+    .info-label{color:#cbd5df;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.info-value{color:#f5f8fb;font-size:18px;line-height:1.15;white-space:nowrap}.info-value small{font-size:10px;color:#c8d2dc}.info-sub{margin-top:2px;color:#aeb9c6;font-size:9px}.sun-value{font-size:13px;white-space:normal;overflow-wrap:anywhere}
     @media(max-width:900px){.expanded-info{grid-template-columns:repeat(4,minmax(0,1fr))}}
 
     /* Translations can be longer than the original Norwegian labels. */
@@ -2326,19 +2348,19 @@ class AuroraWeatherCard extends LitElement {
 }
 
 
-if (!customElements.get('aurora-weather-card-editor-v1-4-2')) {
-  customElements.define('aurora-weather-card-editor-v1-4-2', AuroraWeatherCardEditor);
+if (!customElements.get('aurora-weather-card-editor-v1-4-3')) {
+  customElements.define('aurora-weather-card-editor-v1-4-3', AuroraWeatherCardEditor);
 }
 
 if (!customElements.get('aurora-weather-card')) {
   customElements.define('aurora-weather-card', AuroraWeatherCard);
 }
 
-// Register Aurora Weather Card v1.4.2 in the Home Assistant card picker.
+// Register Aurora Weather Card v1.4.3 in the Home Assistant card picker.
 window.customCards = window.customCards || [];
 const auroraPickerEntry = {
   type: 'aurora-weather-card',
-  name: 'Aurora Weather Card v1.4.2',
+  name: 'Aurora Weather Card v1.4.3',
   preview: false,
   description: '24/48-hour weather forecast with temperature, precipitation, wind, gusts and Aurora backgrounds',
   getEntitySuggestion: (_hass, entityId) => {
@@ -2357,4 +2379,4 @@ const existingAuroraIndex = window.customCards.findIndex((card) => card.type ===
 if (existingAuroraIndex >= 0) window.customCards.splice(existingAuroraIndex, 1, auroraPickerEntry);
 else window.customCards.push(auroraPickerEntry);
 
-console.info('%c AURORA WEATHER CARD v1.4.2 %c stable ', 'color:#fff;background:#1577d3;font-weight:700', 'color:#1577d3;background:#fff');
+console.info('%c AURORA WEATHER CARD v1.4.3 %c stable ', 'color:#fff;background:#1577d3;font-weight:700', 'color:#1577d3;background:#fff');
